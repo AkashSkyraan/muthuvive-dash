@@ -1530,7 +1530,7 @@ const MediaUploadForm = () => {
         throw new Error("Failed to save property media");
       }
 
-      navigate("/dashboard/list-property");
+      navigate("/property-list");
     } catch (error) {
       console.error("Media submit failed:", error);
 

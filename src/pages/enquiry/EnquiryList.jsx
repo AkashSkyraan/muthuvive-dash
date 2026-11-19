@@ -132,13 +132,13 @@ const EnquiryList = () => {
       key: "property_id",
       render: (value) => value || "-",
     },
-    {
-      title: "User ID",
-       width: 120,
-      dataIndex: "user_id",
-      key: "user_id",
-      render: (value) => value || "-",
-    },
+    // {
+    //   title: "User ID",
+    //    width: 120,
+    //   dataIndex: "user_id",
+    //   key: "user_id",
+    //   render: (value) => value || "-",
+    // },
     {
       title: "Message",
        width: 300,

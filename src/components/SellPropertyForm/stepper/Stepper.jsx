@@ -55,35 +55,36 @@ const PropertyStepper = () => {
   const location = useLocation();
 
   const currentStep =
-    location.pathname === "/dashboard/add-property"
+    location.pathname === "/add-property"
       ? 0
-      : location.pathname === "/dashboard/add-property/location"
+      : location.pathname === "/add-property/location"
         ? 1
-        : location.pathname === "/dashboard/add-property/details"
+        : location.pathname === "/add-property/details"
           ? 2
-          : location.pathname === "/dashboard/add-property/features"
+          : location.pathname === "/add-property/features"
             ? 3
-            : location.pathname === "/dashboard/add-property/media"
+            : location.pathname === "/add-property/media"
               ? 4
-              : location.pathname.match(/^\/dashboard\/edit-property\/[^/]+$/)
+              : location.pathname.match(/^\/edit-property\/[^/]+$/)
                 ? 1
-                : location.pathname.match(
-                      /^\/dashboard\/edit-property\/[^/]+\/location$/,
-                    )
+                : location.pathname.match(/^\/edit-property\/[^/]+\/location$/)
                   ? 1
-                  : location.pathname.match(
-                        /^\/dashboard\/edit-property\/[^/]+\/details$/,
-                      )
+                  : location.pathname.match(/^\/edit-property\/[^/]+\/details$/)
                     ? 2
                     : location.pathname.match(
-                          /^\/dashboard\/edit-property\/[^/]+\/features$/,
+                          /^\/edit-property\/[^/]+\/features$/,
                         )
                       ? 3
                       : location.pathname.match(
-                            /^\/dashboard\/edit-property\/[^/]+\/media$/,
+                            /^\/edit-property\/[^/]+\/media$/,
                           )
                         ? 4
                         : 0;
+
+  // useEffect(() => {
+  //   console.log("Current pathname:", location.pathname);
+  //   console.log("Current step:", currentStep);
+  // }, [location.pathname, currentStep]);
 
   const [isDesktop, setIsDesktop] = useState(() => {
     if (typeof window === "undefined") {

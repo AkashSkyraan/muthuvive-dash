@@ -165,14 +165,14 @@ function Login() {
             </Button>
           </div>
 
-          <div className="mt-2 text-right">
+          {/* <div className="mt-2 text-right">
             <Link
               to="/forgot-password"
               className="text-sm font-medium text-blue-600 transition hover:text-blue-700 hover:underline"
             >
               Forgot Password?
             </Link>
-          </div>
+          </div> */}
         </div>
 
         {/* Login Button */}

@@ -688,12 +688,12 @@ const PropertyList = () => {
                   : "-"}
             </div>
 
-            {owner?.email && (
+            {/* {owner?.email && (
               <div className="text-xs text-gray-500">{owner.email}</div>
-            )}
+            )} */}
 
-            {owner?.phone && (
-              <div className="text-xs text-gray-500">{owner.phone}</div>
+            {owner?.mobile && (
+              <div className="text-xs text-gray-500">{owner.mobile}</div>
             )}
           </div>
         );
@@ -1028,6 +1028,7 @@ const PropertyList = () => {
               maxLength={100}
               showCount
               rows={4}
+              className="mb-5"
             />
           </div>
         )}
