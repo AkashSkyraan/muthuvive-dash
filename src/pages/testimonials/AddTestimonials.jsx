@@ -161,7 +161,7 @@ const AddTestimonial = () => {
       setFile(null);
       setFileList([]);
       setExistingImage(null);
-      Navigate("/dashboard/testimonial/list");
+      Navigate("/testimonial/list");
     } catch (error) {
       console.error("Error saving testimonial:", error);
 

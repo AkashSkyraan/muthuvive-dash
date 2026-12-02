@@ -5,25 +5,25 @@ import { images } from "../config/Images";
 const features = [
   {
     title: "Verified Documents",
-    description: "Cum Sociis Natoque Penatibus Et Magnis Dis",
+    description: "Ensuring property documents are properly verified.",
     icon: images.document,
     iconClass: "blue",
   },
   {
     title: "Legal Assistance",
-    description: "Cum Sociis Natoque Penatibus Et Magnis Dis",
+    description: "Expert guidance for a smooth property transaction.",
     icon: images.legal,
     iconClass: "purple",
   },
   {
     title: "DTCP Approved",
-    description: "Cum Sociis Natoque Penatibus Et Magnis Dis",
+    description: "Explore properties with valid DTCP approval.",
     icon: images.dtcp,
     iconClass: "cyan",
   },
   {
     title: "Site Visit Support",
-    description: "Cum Sociis Natoque Penatibus Et Magnis Dis",
+    description: "Visit and explore your property with our assistance.",
     icon: images.map,
     iconClass: "orange",
   },

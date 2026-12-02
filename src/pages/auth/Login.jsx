@@ -102,11 +102,11 @@ function Login() {
         Login
       </h4>
 
-      <p className="mt-3 text-sm leading-5 text-gray-500">
+      {/* <p className="mt-3 text-sm leading-5 text-gray-500">
         Highlight the best of your properties by using the List
         <br className="hidden sm:block" />
         Category shortcode. You can list categories
-      </p>
+      </p> */}
 
       <form onSubmit={handleSubmit} className="mt-9 text-left">
         {/* Username */}

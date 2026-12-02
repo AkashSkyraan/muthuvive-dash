@@ -140,6 +140,24 @@ const menuItems = [
   },
 
   {
+    key: "testimonials",
+    label: "Testimonials",
+    icon: <UserOutlined />,
+    children: [
+      {
+        key: "testimonial/add",
+        label: "Create Testimonials",
+        icon: <PlusOutlined />,
+      },
+      {
+        key: "testimonial/list",
+        label: "Testimonials List",
+        icon: <UnorderedListOutlined />,
+      },
+    ],
+  },
+
+  {
     key: "aboutus",
     label: "About Us",
     icon: <InfoCircleOutlined />,
