@@ -632,7 +632,7 @@ const PropertyDetails = () => {
           PROPERTY HEADER
           ============================================================ */}
 
-      <PropertyHeader data={Heading} />
+      <PropertyHeader data={Heading} showBackButton={true} />
 
       {/* ============================================================
           PROPERTY GALLERY

@@ -27,6 +27,22 @@ const chunkIntoPairs = (items) => {
   return pairs;
 };
 
+const formatValue = (value) => {
+  if (value === null || value === undefined || value === "") {
+    return value;
+  }
+
+  // Number mattum irundhaal format pannum
+  const match = String(value).match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+
+  if (!match) return value;
+
+  const number = Number(match[1]);
+  const unit = match[2];
+
+  return `${number}${unit}`;
+};
+
 const PropertyOverview = ({ title = "Property Overview", fields = [] }) => {
   const rows = chunkIntoPairs(fields);
 
@@ -52,7 +68,7 @@ const PropertyOverview = ({ title = "Property Overview", fields = [] }) => {
                 <div key={colIndex}>
                   <p className="text-sm text-gray-400">{field.label}</p>
                   <p className="mt-1 text-sm sm:text-base font-semibold text-gray-900">
-                    {field.value}
+                    {formatValue(field.value)}
                   </p>
                 </div>
               ))}

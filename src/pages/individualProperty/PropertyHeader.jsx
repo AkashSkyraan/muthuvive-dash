@@ -9,10 +9,13 @@ import { showStatusMessage } from "../../components/common/MessagePopup.jsx";
 import { IndianRupee } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useNavigate } from "react-router-dom";
+import { LeftOutlined } from "@ant-design/icons";
 // import { useLoginModal } from "../../../context/LoginModalContext.jsx";
 
-const PropertyHeader = ({ data = {} }) => {
+const PropertyHeader = ({ data = {}, showBackButton = false }) => {
   const { title, propertyId, location, bookmark, price, area, category } = data;
+  const navigate = useNavigate();
 
   //   const { aboutUs } = useAboutUs();
   const { user } = useAuth();
@@ -168,6 +171,18 @@ const PropertyHeader = ({ data = {} }) => {
 
           <div className="min-w-0">
             {/* Property Title */}
+            {showBackButton && (
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+                className="shrink-0 w-10 h-10 flex items-center justify-center
+                 rounded-full bg-gray-100 text-gray-800 cursor-pointer
+                 hover:bg-gray-200 transition-colors duration-200 -ml-2"
+              >
+                <LeftOutlined className="text-lg" />
+              </button>
+            )}
             <h1 className="text-xl sm:text-2xl text-start font-semibold text-gray-950 leading-tight">
               {title}
             </h1>

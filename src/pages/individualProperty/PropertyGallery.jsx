@@ -99,9 +99,20 @@ const PropertyGallery = ({ data = [], videos = [] }) => {
 
   const desktopGalleryVisible = galleryMedia.slice(0, 4);
 
+  const remainingCount = Math.max(allMedia.length - 5, 0);
+
+  const desktopGridClass =
+    allMedia.length === 2
+      ? "grid-cols-1 grid-rows-1"
+      : allMedia.length === 3
+        ? "grid-cols-1 grid-rows-2"
+        : allMedia.length === 4
+          ? "grid-cols-2 grid-rows-2"
+          : "grid-cols-3 grid-rows-2";
+
   // Total media remaining after:
   // cover + 4 gallery media
-  const remainingCount = Math.max(allMedia.length - 5, 0);
+  // const remainingCount = Math.max(allMedia.length - 5, 0);
 
   // Mobile/tablet keeps the existing behavior
   const visible = allMedia.slice(0, 5);
@@ -293,147 +304,89 @@ const PropertyGallery = ({ data = [], videos = [] }) => {
         </div>
       </div>
 
-      {/* ========================================================
-          DESKTOP
-          COVER LEFT
-          FIRST GALLERY MEDIA BELOW
-          NEXT 3 MEDIA ON TOP
-          ======================================================== */}
+      {/* DESKTOP */}
 
-      <div className="hidden lg:grid lg:grid-cols-2 gap-2 lg:h-96">
-        {/* ======================================================
-            COVER IMAGE
-            ====================================================== */}
+<div className="hidden lg:grid lg:grid-cols-2 gap-2 lg:h-96">
 
-        <button
-          type="button"
-          onClick={() => openPreview(0)}
-          className="relative h-full w-full min-w-0 min-h-0 overflow-hidden rounded-lg"
-        >
-          {isVideo(coverImage) ? (
-            <video
-              src={coverImage.url}
-              className="block h-full w-full object-cover"
-              muted
-              playsInline
-              preload="metadata"
-            />
-          ) : (
-            <img
-              src={coverImage.url}
-              alt={coverImage.alt || "Property"}
-              className="block h-full w-full object-cover"
-            />
-          )}
-        </button>
+  {/* COVER IMAGE */}
 
-        {/* ======================================================
-            RIGHT SIDE GALLERY
-            ====================================================== */}
+  <button
+    type="button"
+    onClick={() => openPreview(0)}
+    className="relative h-full w-full min-w-0 min-h-0 overflow-hidden rounded-lg"
+  >
+    {isVideo(coverImage) ? (
+      <video
+        src={coverImage.url}
+        className="block h-full w-full object-cover"
+        muted
+        playsInline
+        preload="metadata"
+      />
+    ) : (
+      <img
+        src={coverImage.url}
+        alt={coverImage.alt || "Property"}
+        className="block h-full w-full object-cover"
+      />
+    )}
+  </button>
 
-        {desktopGalleryVisible.length > 0 && (
-          <div className="grid grid-cols-3 grid-rows-2 gap-2 h-full min-h-0">
-            {/* ==================================================
-                TOP ROW
-                galleryMedia[1]
-                galleryMedia[2]
-                galleryMedia[3]
+  {/* RIGHT SIDE GALLERY */}
 
-                Because galleryMedia contains:
-                images first, then videos,
+  {desktopGalleryVisible.length > 0 && (
+    <div
+      className={`grid ${desktopGridClass} gap-2 h-full min-h-0`}
+    >
+      {desktopGalleryVisible.map((media, index) => {
 
-                images will fill these slots first.
+        const isBottomWide =
+          (allMedia.length === 4 && index === 2) ||
+          (allMedia.length >= 5 && index === 3);
 
-                If there are only 3 property images:
-                image2 + image3 + video1
+        const showOverlay =
+  index === 2 && remainingCount > 0;
 
-                If there are more images:
-                image2 + image3 + image4
-                ================================================== */}
+        const previewIndex = index + 1;
 
-            {desktopGalleryVisible.slice(1, 4).map((media, i) => {
-              // galleryMedia starts after cover
-              //
-              // galleryMedia[0] = allMedia[1]
-              // galleryMedia[1] = allMedia[2]
-              // galleryMedia[2] = allMedia[3]
-              // galleryMedia[3] = allMedia[4]
-
-              const galleryIndex = i + 1;
-
-              const previewIndex = galleryIndex + 1;
-
-              const topMedia = desktopGalleryVisible.slice(1, 4);
-
-              const isLastTopMedia = i === topMedia.length - 1;
-
-              const showOverlay = isLastTopMedia && remainingCount > 0;
-
-              return (
-                <button
-                  key={media.id ?? `${media.url}-${previewIndex}`}
-                  type="button"
-                  onClick={() => openPreview(previewIndex)}
-                  className="relative min-w-0 min-h-0 overflow-hidden rounded-lg"
-                >
-                  {isVideo(media) ? (
-                    <video
-                      src={media.url}
-                      className="block h-full w-full object-cover"
-                      muted
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : (
-                    <img
-                      src={media.url}
-                      alt={media.alt || "Property"}
-                      className="block h-full w-full object-cover"
-                    />
-                  )}
-
-                  {showOverlay && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                      <span className="text-lg font-semibold text-white">
-                        +{remainingCount}
-                      </span>
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-
-            {/* ==================================================
-                BOTTOM ROW
-                FIRST GALLERY MEDIA
-                ================================================== */}
-
-            {desktopGalleryVisible[0] && (
-              <button
-                type="button"
-                onClick={() => openPreview(1)}
-                className="relative col-span-3 min-w-0 min-h-0 overflow-hidden rounded-lg"
-              >
-                {isVideo(desktopGalleryVisible[0]) ? (
-                  <video
-                    src={desktopGalleryVisible[0].url}
-                    className="block h-full w-full object-cover"
-                    muted
-                    playsInline
-                    preload="metadata"
-                  />
-                ) : (
-                  <img
-                    src={desktopGalleryVisible[0].url}
-                    alt={desktopGalleryVisible[0].alt || "Property"}
-                    className="block h-full w-full object-cover"
-                  />
-                )}
-              </button>
+        return (
+          <button
+            key={media.id ?? `${media.url}-${index}`}
+            type="button"
+            onClick={() => openPreview(previewIndex)}
+            className={`relative min-w-0 min-h-0 overflow-hidden rounded-lg ${
+              isBottomWide ? "col-span-full" : ""
+            }`}
+          >
+            {isVideo(media) ? (
+              <video
+                src={media.url}
+                className="block h-full w-full object-cover"
+                muted
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <img
+                src={media.url}
+                alt={media.alt || "Property"}
+                className="block h-full w-full object-cover"
+              />
             )}
-          </div>
-        )}
-      </div>
+
+            {showOverlay && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                <span className="text-lg font-semibold text-white">
+                  +{remainingCount}
+                </span>
+              </div>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  )}
+</div>
 
       {/* ========================================================
           PREVIEW MODAL

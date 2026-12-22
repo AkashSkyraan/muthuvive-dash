@@ -43,10 +43,10 @@ const PATTA_MAX_SIZE = 5 * 1024 * 1024;
 // MEDIA COUNT LIMITS
 // ============================================================
 
-const IMAGE_MIN_COUNT = 3;
+const IMAGE_MIN_COUNT = 1;
 const IMAGE_MAX_COUNT = 5;
 
-const VIDEO_MIN_COUNT = 1;
+const VIDEO_MIN_COUNT = 0;
 const VIDEO_MAX_COUNT = 2;
 
 const DOCUMENT_MIN_COUNT = 1;
@@ -1320,14 +1320,14 @@ const MediaUploadForm = () => {
     // VIDEOS
     // ------------------------------------------------------
 
-    if (videos.length < VIDEO_MIN_COUNT) {
-      showStatusMessage({
-        type: "error",
-        text: `Please upload at least ${VIDEO_MIN_COUNT} property video`,
-      });
+    // if (videos.length < VIDEO_MIN_COUNT) {
+    //   showStatusMessage({
+    //     type: "error",
+    //     text: `Please upload at least ${VIDEO_MIN_COUNT} property video`,
+    //   });
 
-      return;
-    }
+    //   return;
+    // }
 
     if (videos.length > VIDEO_MAX_COUNT) {
       showStatusMessage({
@@ -1496,7 +1496,12 @@ const MediaUploadForm = () => {
 
       const now = new Date();
 
-      const requestedAt = now.toISOString().slice(0, 19).replace("T", " ");
+      const requestedAt = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000,
+      )
+        .toISOString()
+        .slice(0, 19)
+        .replace("T", " ");
 
       const payload = {
         step: 4,
@@ -1569,9 +1574,9 @@ const MediaUploadForm = () => {
         </h2>
 
         <p className="text-base text-gray-500 mt-1">
-          Upload Photos minimum(3) per photo within 3 mb &amp; Video Minimum(1)
-          Per video within 20 mb &amp; document within 5 mb &amp; patta within 5
-          mb.
+          Upload minimum 1 property photo within 3 MB. Videos are optional
+          (maximum 2), each within 20 MB. Documents within 5 MB & Patta within 5
+          MB.
         </p>
 
         {/* ====================================================

@@ -68,6 +68,26 @@ const wholeNumberValidator = (fieldName) => ({
   },
 });
 
+const decimalNumberValidator = (fieldName) => ({
+  validator: (_, value) => {
+    if (value === undefined || value === null || value === "") {
+      return Promise.resolve();
+    }
+
+    if (!/^\d+(\.\d+)?$/.test(String(value))) {
+      return Promise.reject(
+        new Error(`${fieldName} must contain a valid number`),
+      );
+    }
+
+    if (Number(value) <= 0) {
+      return Promise.reject(new Error(`${fieldName} must be greater than 0`));
+    }
+
+    return Promise.resolve();
+  },
+});
+
 // ---------------------------------------------------------
 // Reusable Toggle Group
 // ---------------------------------------------------------
@@ -515,7 +535,7 @@ const PropertyDetailsForm = () => {
               required: true,
               message: "Please enter property area",
             },
-            wholeNumberValidator("Property area"),
+            decimalNumberValidator("Property area"),
           ]}
           onValueChange={(value) => handleFieldChange("prop_area", value)}
           onUnitChange={(value) => handleFieldChange("area_unit", value)}
@@ -534,7 +554,7 @@ const PropertyDetailsForm = () => {
               required: true,
               message: "Please enter total plots",
             },
-            wholeNumberValidator("Total plots"),
+            decimalNumberValidator("Total plots"),
           ]}
         >
           <InputNumber
@@ -585,7 +605,7 @@ const PropertyDetailsForm = () => {
                 required: true,
                 message: "Please enter road length",
               },
-              wholeNumberValidator("Road length"),
+              decimalNumberValidator("Road length"),
             ]}
             onValueChange={(value) => handleFieldChange("road_length", value)}
             onUnitChange={(value) =>
@@ -634,7 +654,7 @@ const PropertyDetailsForm = () => {
                       required: true,
                       message: "Please enter pathway length",
                     },
-                    wholeNumberValidator("Pathway length"),
+                    decimalNumberValidator("Pathway length"),
                   ]}
                   onValueChange={(value) => handleFieldChange("length", value)}
                   onUnitChange={(value) =>
@@ -653,7 +673,7 @@ const PropertyDetailsForm = () => {
                       required: true,
                       message: "Please enter pathway width",
                     },
-                    wholeNumberValidator("Pathway width"),
+                    decimalNumberValidator("Pathway width"),
                   ]}
                   onValueChange={(value) => handleFieldChange("width", value)}
                   onUnitChange={(value) =>
@@ -726,7 +746,7 @@ const PropertyDetailsForm = () => {
                     required: true,
                     message: "Please enter starting price",
                   },
-                  wholeNumberValidator("Price"),
+                  decimalNumberValidator("Price"),
                 ]}
               >
                 <Input
@@ -760,7 +780,7 @@ const PropertyDetailsForm = () => {
                     required: true,
                     message: "Please enter ending price",
                   },
-                  wholeNumberValidator("Price"),
+                  decimalNumberValidator("Price"),
                 ]}
               >
                 <Input
