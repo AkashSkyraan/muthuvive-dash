@@ -787,16 +787,15 @@ const PropertyList = () => {
 
             {/* ACCEPTED -> POSTED */}
 
-            {currentStatus === "approved" &&
-              getOwnerType(record).toLowerCase() === "admin" && (
-                <Tooltip title="Post">
-                  <Button
-                    type="text"
-                    icon={<CheckOutlined />}
-                    onClick={() => openStatusModal(record, "posted")}
-                  />
-                </Tooltip>
-              )}
+            {currentStatus === "approved" && (
+              <Tooltip title="Post">
+                <Button
+                  type="text"
+                  icon={<CheckOutlined />}
+                  onClick={() => openStatusModal(record, "posted")}
+                />
+              </Tooltip>
+            )}
 
             {/* POSTED -> SOLD */}
 
