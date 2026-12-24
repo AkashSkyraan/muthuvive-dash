@@ -1753,7 +1753,7 @@ const MediaUploadForm = () => {
               </span>
 
               <span className="text-xs text-gray-400 font-semibold">
-                Support format jpeg, Png
+                Support format JPEG, JPG, PNG
               </span>
             </button>
           )}
@@ -1849,7 +1849,7 @@ const MediaUploadForm = () => {
               </span>
 
               <span className="text-xs text-gray-400 font-semibold">
-                Support format jpeg, Png
+                Support format JPEG, JPG, PNG
               </span>
             </button>
 
@@ -1890,7 +1890,7 @@ const MediaUploadForm = () => {
               </span>
 
               <span className="text-xs text-gray-400 font-semibold">
-                Support format mp4
+                Support format MP4
               </span>
             </button>
           </div>
@@ -2315,7 +2315,7 @@ const MediaUploadForm = () => {
             </span>
 
             <span className="text-xs text-gray-400 font-semibold">
-              Support format PDF, PPT
+              Support format PDF, PPT, PNG, JPG, JPEG
             </span>
           </button>
 
@@ -2463,7 +2463,7 @@ const MediaUploadForm = () => {
             </span>
 
             <span className="text-xs text-gray-400 font-semibold">
-              Support format jpeg, Png and pdf
+              Support format JPEG, JPG, PNG and PDF
             </span>
           </button>
 
